@@ -1,0 +1,669 @@
+here<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم Lumina Bistro | تجربة طعام لا تُنسى</title>
+    <!-- مكتبة الأيقونات لتصميم زر الواتساب وغيره -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+        
+        :root {
+            --primary-color: #d4af37; /* الذهبي */
+            --secondary-color: #1a1a1a; /* الأسود الداكن */
+            --bg-light: #f9f9f9;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* تأثيرات التمرير الأساسية (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* الهيدر وشريط التنقل */
+        header {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        header .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* القسم الرئيسي (Hero Section) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* التنسيق العام للأقسام */
+        section {
+            padding: 100px 20px 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--secondary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0 auto;
+        }
+
+        /* تصنيفات قائمة الطعام */
+        .menu-category-title {
+            font-size: 24px;
+            margin: 30px 0 20px 0;
+            color: var(--secondary-color);
+            border-right: 4px solid var(--primary-color);
+            padding-right: 10px;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .menu-item {
+            background: var(--bg-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .menu-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .menu-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* معرض الصور (Gallery) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.7);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* آراء العملاء (Testimonials) */
+        .testimonials-section {
+            background-color: var(--bg-light);
+            width: 100%;
+            max-width: 100% !important;
+        }
+
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-card i {
+            font-size: 30px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .client-name {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .client-role {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* قسم حجز الطاولات */
+        .booking-section {
+            width: 100%;
+            max-width: 100% !important;
+        }
+
+        .booking-form {
+            background: var(--bg-light);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* قسم معلومات التواصل */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .contact-info strong {
+            color: var(--primary-color);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        /* زر واتساب عائم */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px; /* في التصميم العربي يفضل وضعه يساراً لعدم حجب محتوى القراءة */
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            width: 60px;
+            height: 60px;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            section {
+                padding-top: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل (Header) -->
+    <header>
+        <div class="logo">LUMINA BISTRO</div>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#menu">قائمة الطعام</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#testimonials">الآراء</a></li>
+                <li><a href="#booking">حجز طاولة</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي (Hero) -->
+    <div class="hero">
+        <h1>مرحباً بكم في Lumina Bistro</h1>
+        <p>حيث تلتقي المكونات الطازجة مع شغف الطهي لنقدم لكم تجربة استثنائية تأسر الحواس.</p>
+        <a href="#booking" class="btn">احجز طاولتك الآن</a>
+    </div>
+
+    <!-- قسم قائمة الطعام الموسعة (Menu Section) -->
+    <section id="menu" class="reveal">
+        <h2 class="section-title">قائمة الطعام المميزة</h2>
+        
+        <!-- تصنيف: الأطباق الرئيسية -->
+        <h3 class="menu-category-title">الأطباق الرئيسية</h3>
+        <div class="menu-container">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=400" alt="ستيك مشوي">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-title">ستيك أنجوس فاخر</span>
+                        <span class="menu-price">150 ر.س</span>
+                    </div>
+                    <p class="menu-desc">قطعة لحم أنجوس مشوية على اللهب مع خضار سوتيه وصلصة الفلفل الأسود الغنية.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=400" alt="باستا">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-title">باستا ترافل كريم</span>
+                        <span class="menu-price">85 ر.س</span>
+                    </div>
+                    <p class="menu-desc">باستا طازجة مطبوخة بصلصة الكريمة الغنية وزيت الترافل الإيطالي مع الفطر البري.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=400" alt="أضلاع مشوية">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-title">أضلاع الغنم المدخنة</span>
+                        <span class="menu-price">135 ر.س</span>
+                    </div>
+                    <p class="menu-desc">أضلاع غنم متبلة بخلطتنا الخاصة، مطهوة ببطء ومدخنة بخشب الحور للحصول على طراوة مثالية.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- تصنيف: المقبلات والسلطات -->
+        <h3 class="menu-category-title">المقبلات والسلطات</h3>
+        <div class="menu-container">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=400" alt="سلطة">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-title">سلطة الماعز المقرمشة</span>
+                        <span class="menu-price">55 ر.س</span>
+                    </div>
+                    <p class="menu-desc">مزيج من الورقيات الطازجة، جبن الماعز الدافئ، الجوز المحمص، وصلصة الخردل بالعسل.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?q=80&w=400" alt="ديناميت شرمب">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-title">ديناميت شرمب مقرمش</span>
+                        <span class="menu-price">65 ر.س</span>
+                    </div>
+                    <p class="menu-desc">روبيان مقلي مقرمش مغمس بصلصة الديناميت الحارة والمزينة بالبصل الأخضر السمسم.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- تصنيف: الحلويات والمشروبات -->
+        <h3 class="menu-category-title">الحلويات والمشروبات</h3>
+        <div class="menu-container">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=400" alt="فوندان شوكولاتة">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-title">فوندان الشوكولاتة الداكنة</span>
+                        <span class="menu-price">45 ر.س</span>
+                    </div>
+                    <p class="menu-desc">كعكة الشوكولاتة الساخنة بقلب ذائب غني، تقدم مع مغرفة من آيس كريم الفانيليا الفاخر.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?q=80&w=400" alt="موهيتو">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-title">موهيتو التوت الأزرق</span>
+                        <span class="menu-price">28 ر.س</span>
+                    </div>
+                    <p class="menu-desc">مزيج منعش من التوت الأزرق الطازج، أوراق النعناع، الليمون والصودا الفوارة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الصور (Gallery Section) -->
+    <section id="gallery" class="reveal">
+        <h2 class="section-title">جولة داخل مطعمنا</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=400" alt="أجواء المطعم">
+                <div class="gallery-overlay">الأجواء الداخلية بالمساء</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400" alt="تحضير الطعام">
+                <div class="gallery-overlay">لمسات الشيف الاحترافية</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=400" alt="جلسات عائلية">
+                <div class="gallery-overlay">جلسات راقية ومريحة</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=400" alt="مشروبات خاصة">
+                <div class="gallery-overlay">مشروبات مبتكرة ومميزة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آراء العملاء (Testimonials Section) -->
+    <section id="testimonials" class="testimonials-section reveal">
+        <h2 class="section-title">قالوا عن Lumina Bistro</h2>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <i class="fa-solid fa-quote-right"></i>
+                <p class="testimonial-text">"تجربة استثنائية بكل المقاييس! جودة الستيك لا يعلى عليها، والخدمة كانت سريعة جداً وطاقم العمل ودود للغاية. سأكرر الزيارة بالتأكيد."</p>
+                <div class="client-name">أحمد الرويلي</div>
+                <div class="client-role">ناقد طعام متذوق</div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fa-solid fa-quote-right"></i>
+                <p class="testimonial-text">"أجواء المطعم هادئة وراقية جداً، ومناسبة للقاءات العمل أو العشاء العائلي. باستا الترافل كانت عبارة عن لوحة فنية لذيذة!"</p>
+                <div class="client-name">سارة العتيبي</div>
+                <div class="client-role">مصممة ديكور</div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fa-solid fa-quote-right"></i>
+                <p class="testimonial-text">"من أفضل مطاعم المدينة حالياً. الاهتمام بالتفاصيل من لحظة الاستقبال وحتى تقديم الضيافة يجعلك تشعر بالتميز."</p>
+                <div class="client-name">خالد الشمري</div>
+                <div class="client-role">عميل دائم</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حجز الطاولات (Booking Section) -->
+    <section id="booking" class="reveal">
+        <h2 class="section-title">حجز طاولة</h2>
+        <div class="booking-form">
+            <form action="#" method="POST" onsubmit="alert('تم استلام طلب الحجز بنجاح! ننتظر زيارتكم.'); return false;">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل:</label>
+                    <input type="text" id="name" required placeholder="أدخل اسمك الكريم">
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الجوال:</label>
+                    <input type="tel" id="phone" required placeholder="05xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label for="guests">عدد الأفراد:</label>
+                    <select id="guests">
+                        <option value="1">شخص واحد</option>
+                        <option value="2" selected>شخصين</option>
+                        <option value="4">4 أشخاص</option>
+                        <option value="6">6 أشخاص أو أكثر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">التاريخ:</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">الوقت:</label>
+                    <input type="time" id="time" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">تأكيد الحجز</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- قسم معلومات التواصل (Contact Section) -->
+    <section id="contact" class="reveal">
+        <h2 class="section-title">معلومات التواصل</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>أهلاً بك في أي وقت</h3>
+                <p><strong>العنوان:</strong> طريق الملك عبد العزيز، حي المروج، الرياض، المملكة العربية السعودية</p>
+                <p><strong>الهاتف:</strong> 920001234 966+</p>
+                <p><strong>البريد الإلكتروني:</strong> info@luminabistro.com</p>
+                <p><strong>ساعات العمل:</strong> يومياً من الساعة 1:00 ظهراً وحتى 12:00 منتصف الليل</p>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115915.22129487929!2d46.6143714241031!3d24.817551608404558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e91225!2sRiyadh%20Saudi%20Arabia!5e0!3m2!1sen!2seg!4v1710000000000!5m2!1sen!2seg" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- زر واتساب عائم -->
+    <a href="https://wa.me/966500000000" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- الفوتر (Footer) -->
+    <footer>
+        <p>&copy; 2026 جميع الحقوق محفوظة لـ مطعم Lumina Bistro</p>
+    </footer>
+
+    <!-- جافا سكريبت لتأثيرات الظهور عند السكرول (Scroll Reveal Effect) -->
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150; // المسافة قبل ظهور العنصر أثناء التمرير
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        // تشغيل الدالة عند تحميل الصفحة وأثناء التمرير
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+</html>
